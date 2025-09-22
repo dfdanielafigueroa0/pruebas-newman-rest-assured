@@ -1,0 +1,417 @@
+{
+	"info": {
+		"_postman_id": "b73c7b4c-0ff1-4ae7-95e9-221de06e0c7c",
+		"name": "SuitePruebasAPIBook",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15279744"
+	},
+	"item": [
+		{
+			"name": "Token",
+			"item": [
+				{
+					"name": "Registro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": " {\r\n  \"username\": \"kate\",\r\n  \"password\": \"Academy123\"\r\n}\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_Url}}{{api_prefix}}/auth/register",
+							"host": [
+								"{{base_Url}}{{api_prefix}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Iniciar sesion",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseData = pm.response.json();\r",
+									"if(responseData && responseData.accessToken) pm.collectionVariables.set('JwtToken',responseData.accessToken);\r",
+									"\r",
+									"pm.test(\"Inicio de sesion exitoso\", function () {\r",
+									"    pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": " {\r\n  \"username\": \"kate\",\r\n  \"password\": \"Academy123\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_Url}}{{api_prefix}}/auth/login",
+							"host": [
+								"{{base_Url}}{{api_prefix}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Libro",
+			"item": [
+				{
+					"name": "Creacion de Libro",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const responseData = pm.response.json();\r",
+									"if(responseData && responseData.id) pm.collectionVariables.set('book_id',responseData.id);\r",
+									"\r",
+									"pm.test('201 Created', () => pm.response.to.have.status(201));\r",
+									"\r",
+									"\r",
+									"pm.test(\"Validar esquema del Json\", function () {\r",
+									"    \r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.all.keys('id', 'title', 'author', 'isbn');\r",
+									"    pm.expect(responseData.id).to.be.a('number');\r",
+									"    pm.expect(responseData.title).to.be.a('string');\r",
+									"    pm.expect(responseData.author).to.be.a('string');\r",
+									"    pm.expect(responseData.isbn).to.be.a('string');\r",
+									"    \r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Clean Code\",\r\n  \"author\": \"Robert C. Martin\",\r\n  \"isbn\": \"978-0132350884\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_Url}}{{books_base}}",
+							"host": [
+								"{{base_Url}}{{books_base}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar libro",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validar que la respuesta sea 200 OK\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"// Obtener el body de la respuesta\r",
+									"const responseData = pm.response.json();\r",
+									"\r",
+									"// Verificar que sea un objeto con las claves esperadas\r",
+									"pm.test(\"Validar esquema del Json actualizado\", function () {\r",
+									"    pm.expect(responseData).to.be.an('object');\r",
+									"    pm.expect(responseData).to.have.all.keys('id', 'title', 'author', 'isbn');\r",
+									"    pm.expect(responseData.id).to.be.a('number');\r",
+									"    pm.expect(responseData.title).to.be.a('string');\r",
+									"    pm.expect(responseData.author).to.be.a('string');\r",
+									"    pm.expect(responseData.isbn).to.be.a('string');\r",
+									"});\r",
+									"\r",
+									"// Verificar que el ID sea el mismo que actualizamos\r",
+									"pm.test(\"El ID coincide con el libro actualizado\", function () {\r",
+									"    pm.expect(responseData.id).to.eql(Number(pm.collectionVariables.get(\"book_id\")));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"CodigoLimpio\",\r\n  \"author\": \"Roberto Carlos\",\r\n  \"isbn\": \"978-0132350884\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_Url}}{{books_base}}/{{book_id}}",
+							"host": [
+								"{{base_Url}}{{books_base}}"
+							],
+							"path": [
+								"{{book_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Lista de Libros",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response is an array\", function () {\r",
+									"    let jsonData = pm.response.json();\r",
+									"    pm.expect(Array.isArray(jsonData)).to.be.true;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Lista contiene al menos un libro\", function () {\r",
+									"    let jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.length).to.be.above(0);\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_Url}}{{books_base}}",
+							"host": [
+								"{{base_Url}}{{books_base}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar un libro",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validar que la respuesta sea 200 OK o 204 No Content\r",
+									"pm.test(\"Status code es 200 o 204\", function () {\r",
+									"    pm.expect([200, 204]).to.include(pm.response.code);\r",
+									"});\r",
+									"\r",
+									"// Si la API devuelve un mensaje de confirmación\r",
+									"if (pm.response.code === 200) {\r",
+									"    const responseData = pm.response.json();\r",
+									"    \r",
+									"    pm.test(\"Respuesta contiene mensaje de confirmación\", function () {\r",
+									"        pm.expect(responseData).to.have.property(\"message\");\r",
+									"        pm.expect(responseData.message).to.be.a(\"string\");\r",
+									"    });\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_Url}}{{books_base}}/{{book_id}}",
+							"host": [
+								"{{base_Url}}{{books_base}}"
+							],
+							"path": [
+								"{{book_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{JwtToken}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"pm.collectionVariables.set('correlation_id', pm.variables.replaceIn('{{$randomUUID}}'));\r",
+					"pm.collectionVariables.set('timestamp_iso', new Date().toISOString());"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "timestamp_iso",
+			"value": ""
+		},
+		{
+			"key": "base_Url",
+			"value": "",
+			"description": {
+				"content": "",
+				"type": "text/plain"
+			}
+		},
+		{
+			"key": "api_prefix",
+			"value": "",
+			"description": {
+				"content": "",
+				"type": "text/plain"
+			}
+		},
+		{
+			"key": "JwtToken",
+			"value": "",
+			"description": {
+				"content": "",
+				"type": "text/plain"
+			}
+		},
+		{
+			"key": "books_base",
+			"value": "",
+			"description": {
+				"content": "",
+				"type": "text/plain"
+			}
+		},
+		{
+			"key": "correlation_id",
+			"value": ""
+		},
+		{
+			"key": "books_id",
+			"value": ""
+		},
+		{
+			"key": "book_id",
+			"value": ""
+		},
+		{
+			"key": "book_id1",
+			"value": ""
+		}
+	]
+}

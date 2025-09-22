@@ -1,6 +1,3 @@
-Equipo 8:
-Daniela Figueroa
-Katerina Campos
 
 Instalar node modules en la carpeta de Postman .\Postman\
 y ejecutar comando npm install
@@ -11,5 +8,6 @@ npm run test-api
 
 Para ejecutar pruebas de Maven:
 mvn -q test  
+
 
 La documentación del proyecto esta en documentacion.md
